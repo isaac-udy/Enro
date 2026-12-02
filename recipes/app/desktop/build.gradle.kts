@@ -10,7 +10,7 @@ plugins {
 kotlin {
     jvm("desktop") {
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
+            jvmTarget.set(JvmTarget.JVM_17)
             optIn.addAll(
                 "dev.enro.annotations.AdvancedEnroApi",
                 "dev.enro.annotations.ExperimentalEnroApi",

@@ -68,7 +68,7 @@ internal fun Project.configureKotlinMultiplatform(
         if (desktop) {
             jvm("desktop") {
                 compilerOptions {
-                    jvmTarget.set(JvmTarget.JVM_11)
+                    jvmTarget.set(JvmTarget.JVM_17)
                     freeCompilerArgs.addAll("-Xexpect-actual-classes")
                     optIn.addAll(*optIns)
                 }
@@ -188,7 +188,7 @@ internal fun Project.configureKotlinMultiplatform(
             // module enables the Android test components in the module's build script.
 
             compilerOptions {
-                jvmTarget.set(JvmTarget.JVM_11)
+                jvmTarget.set(JvmTarget.JVM_17)
                 freeCompilerArgs.addAll(
                     "-P",
                     "plugin:org.jetbrains.kotlin.parcelize:additionalAnnotation=dev.enro.annotations.Parcelize"
