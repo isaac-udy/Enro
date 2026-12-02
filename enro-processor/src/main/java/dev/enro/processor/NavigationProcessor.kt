@@ -3,7 +3,6 @@ package dev.enro.processor
 import com.google.auto.service.AutoService
 import com.google.devtools.ksp.KspExperimental
 import com.google.devtools.ksp.isAnnotationPresent
-import com.google.devtools.ksp.processing.Dependencies
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.processing.SymbolProcessor
 import com.google.devtools.ksp.processing.SymbolProcessorEnvironment
@@ -11,10 +10,6 @@ import com.google.devtools.ksp.processing.SymbolProcessorProvider
 import com.google.devtools.ksp.symbol.KSAnnotated
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSDeclaration
-import com.squareup.kotlinpoet.FileSpec
-import com.squareup.kotlinpoet.KModifier
-import com.squareup.kotlinpoet.TypeSpec
-import com.squareup.kotlinpoet.ksp.writeTo
 import dev.enro.annotations.GeneratedNavigationBinding
 import dev.enro.processor.domain.ComponentReference
 import dev.enro.processor.domain.GeneratedBindingReference
@@ -75,27 +70,6 @@ class NavigationProcessor(
                     error(error)
                 }
                 componentsToProcess[name] = ComponentReference.fromDeclaration(environment, it)
-
-                // Workaround: on iOS and wasm targets, the "getDeclarationsFromPackage" call above
-                // appears to return no declarations unless the module under compilation declares
-                // a class in the package. The Sentinel class is that declaration, and causes a
-                // second round of "process" in a module that declares a NavigationComponent and
-                // no NavigationDestination. Test iOS and wasm targets before removing the Sentinel.
-                val typeSpec = TypeSpec.classBuilder("_${name.replace(".", "_")}Sentinel")
-                    .addModifiers(KModifier.PRIVATE)
-                    .build()
-
-                FileSpec
-                    .builder(EnroLocation.GENERATED_PACKAGE, requireNotNull(typeSpec.name))
-                    .addType(typeSpec)
-                    .build()
-                    .writeTo(
-                        codeGenerator = environment.codeGenerator,
-                        dependencies = Dependencies(
-                            aggregating = false,
-                            sources = arrayOf(requireNotNull(it.containingFile)),
-                        )
-                    )
             }
 
         resolver
