@@ -3,7 +3,7 @@
 # udytils): Gradle refuses to load two AGP versions in one build. androidx Compose 1.12
 # (Compose Multiplatform 1.12) requires AGP 9.1.0+ and compileSdk 37. IntelliJ IDEA 2026.1
 # syncs AGP only up to 9.0.0; use Android Studio for Android work until the IDE catches up.
-agp = "9.2.1"
+agp = "9.4.1"
 android-compileSdk = "37"
 android-compileSdkMinor = "1"
 android-minSdk = "24"
@@ -14,7 +14,7 @@ compose = "1.13.0"
 androidx-compose = "1.13.0"
 kotlinx-serialization = "1.11.0"
 maven-publish = "0.36.0"
-ksp = "2.3.9"
+ksp = "2.3.14"
 kotlinx-coroutines = "1.10.2"
 kotlinx-browser = "0.5.0"
 kotlin-js = "2026.5.0" # https://central.sonatype.com/artifact/org.jetbrains.kotlin-wrappers/kotlin-js
@@ -122,8 +122,8 @@ processing-kotlinPoet-ksp = "com.squareup:kotlinpoet-ksp:2.3.0"
 
 material = "com.google.android.material:material:1.13.0"
 
-lint-checks = "com.android.tools.lint:lint-checks:32.2.1"
-lint-api = "com.android.tools.lint:lint-api:32.2.1"
+lint-checks = "com.android.tools.lint:lint-checks:32.4.1"
+lint-api = "com.android.tools.lint:lint-api:32.4.1"
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
