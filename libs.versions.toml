@@ -1,8 +1,9 @@
 [versions]
 # Must match the AGP version of every build that includes this one as a composite (ukpt,
-# udytils): Gradle refuses to load two AGP versions in one build. androidx Compose 1.12
-# (Compose Multiplatform 1.12) requires AGP 9.1.0+ and compileSdk 37. IntelliJ IDEA 2026.1
-# syncs AGP only up to 9.0.0; use Android Studio for Android work until the IDE catches up.
+# udytils): Gradle refuses to load two AGP versions in one build. androidx Compose 1.13
+# requires AGP 9.1.0+ and compileSdk 37.1. AGP 9.5.x puts each plain JVM jar on the Android
+# host-test classpath twice, so the pin stays on 9.4.x. IntelliJ IDEA 2026.1 syncs AGP only up to
+# 9.0.0; use Android Studio for Android work.
 agp = "9.4.1"
 android-compileSdk = "37"
 android-compileSdkMinor = "1"
