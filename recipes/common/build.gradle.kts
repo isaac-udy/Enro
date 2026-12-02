@@ -10,12 +10,6 @@ plugins {
 kotlin {
     explicitApi = ExplicitApiMode.Disabled
 
-    // The Material 3 Adaptive library used by two recipes requires API 24.
-    // Enro supports the minSdk in libs.versions.toml.
-    androidLibrary {
-        minSdk = 24
-    }
-
     sourceSets {
         commonMain.dependencies {
             // `api` exposes the Enro APIs, including the platform entry points

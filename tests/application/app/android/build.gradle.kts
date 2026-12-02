@@ -11,7 +11,11 @@ android {
     // :common's namespace. The manifest's android:name entries are fully qualified
     // and resolve to the dev.enro.tests.application.* classes in :common.
     namespace = "dev.enro.tests.application.app"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
+    }
     defaultConfig {
         applicationId = "dev.enro.tests.application"
         minSdk = libs.versions.android.minSdk.get().toInt()

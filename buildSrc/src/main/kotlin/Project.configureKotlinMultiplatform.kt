@@ -164,6 +164,7 @@ internal fun Project.configureKotlinMultiplatform(
         // convention plugin reads the same target from the extensions of the KMP extension.
         val androidNamespace = project.projectName.packageName
         val compileSdkVersion = libs.versions.android.compileSdk.get().toInt()
+        val compileSdkMinorVersion = libs.versions.android.compileSdkMinor.get().toInt()
         val minSdkVersion = libs.versions.android.minSdk.get().toInt()
         // The name is "androidLibrary", not the "android" alias, so that the lookup resolves on
         // AGP 9.0, the latest AGP that IntelliJ supports. Both names refer to the same target
@@ -172,7 +173,9 @@ internal fun Project.configureKotlinMultiplatform(
             .getByName("androidLibrary") as KotlinMultiplatformAndroidLibraryTarget
         androidLibrary.apply {
             namespace = androidNamespace
-            compileSdk = compileSdkVersion
+            compileSdk {
+                version = release(compileSdkVersion) { minorApiLevel = compileSdkMinorVersion }
+            }
             minSdk = minSdkVersion
 
             // The KMP library plugin disables Android resource processing and the generated R

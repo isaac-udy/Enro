@@ -5,7 +5,8 @@
 # syncs AGP only up to 9.0.0; use Android Studio for Android work until the IDE catches up.
 agp = "9.2.1"
 android-compileSdk = "37"
-android-minSdk = "23"
+android-compileSdkMinor = "1"
+android-minSdk = "24"
 android-targetSdk = "37"
 kotlin = "2.4.21"
 compose-plugin = "1.12.2"
