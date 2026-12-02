@@ -24,7 +24,7 @@ kotlin {
 
     // Enable the Android host (unit) test component so commonTest also runs on the
     // Android JVM target.
-    androidLibrary {
+    android {
         withHostTest {
             // Return default values for unmocked Android framework methods
             // rather than throwing "Method ... not mocked" — defensive against

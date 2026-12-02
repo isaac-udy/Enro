@@ -20,7 +20,7 @@ tasks.withType<org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest>().co
 }
 
 kotlin {
-    androidLibrary {
+    android {
         lint {
             textReport = true
         }

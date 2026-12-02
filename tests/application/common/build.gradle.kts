@@ -17,7 +17,7 @@ kotlin {
     // device (instrumented) test components are enabled in this module so that the
     // instrumented tests can access the internal destinations under test. The runnable
     // APK, desktop, web and iOS entry points are in the sibling :app:* modules.
-    androidLibrary {
+    android {
         // The convention plugin derives the namespace dev.enro.tests.application.common
         // from the module path. The sources import dev.enro.tests.application.R, so the
         // namespace is set explicitly.
