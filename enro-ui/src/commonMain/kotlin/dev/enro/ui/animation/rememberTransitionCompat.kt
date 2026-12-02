@@ -1,11 +1,9 @@
 @file:Suppress("INVISIBLE_REFERENCE", "INVISIBLE_MEMBER")
-@file:OptIn(ExperimentalDeferredTransitionApi::class)
 
 package dev.enro.ui.animation
 
 import androidx.compose.animation.core.DeferredTransition
 import androidx.compose.animation.core.DeferredTransitionState
-import androidx.compose.animation.core.ExperimentalDeferredTransitionApi
 import androidx.compose.animation.core.SeekableTransitionState
 import androidx.compose.animation.core.Transition
 import androidx.compose.animation.core.TransitionInstance
@@ -23,7 +21,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlin.coroutines.resume
 
 /**
- * A copy of androidx.compose.animation.core.rememberTransition (Compose Multiplatform 1.12.2)
+ * A copy of androidx.compose.animation.core.rememberTransition (Compose Multiplatform 1.13.0)
  * that keys `remember` on `transitionState.hashCode()` instead of `transitionState`.
  *
  * Workaround: on Compose for Web, rememberTransition runs the `remember` block again when

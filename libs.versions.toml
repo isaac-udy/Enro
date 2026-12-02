@@ -9,8 +9,9 @@ android-compileSdkMinor = "1"
 android-minSdk = "24"
 android-targetSdk = "37"
 kotlin = "2.4.21"
-compose-plugin = "1.12.2"
-compose = "1.12.2"
+compose-plugin = "1.13.0"
+compose = "1.13.0"
+androidx-compose = "1.13.0"
 kotlinx-serialization = "1.11.0"
 maven-publish = "0.36.0"
 ksp = "2.3.9"
@@ -51,17 +52,15 @@ androidx-lifecycle-process = "androidx.lifecycle:lifecycle-process:2.11.0"
 androidx-savedState = "org.jetbrains.androidx.savedstate:savedstate:1.4.0"
 androidx-savedState-compose = "org.jetbrains.androidx.savedstate:savedstate-compose:1.4.0"
 
-compose-compiler = "androidx.compose.compiler:compiler:1.5.15"
-compose-foundation = "androidx.compose.foundation:foundation:1.12.1"
-compose-foundationLayout = "androidx.compose.foundation:foundation-layout:1.12.1"
-compose-ui = "androidx.compose.ui:ui:1.12.1"
-compose-uiTooling = "androidx.compose.ui:ui-tooling:1.12.1"
-compose-preview = "androidx.compose.ui:ui-tooling-preview:1.12.1"
-compose-runtime = "androidx.compose.runtime:runtime:1.12.1"
-compose-runtimeAnnotation = "androidx.compose.runtime:runtime-annotation:1.12.1"
-compose-livedata = "androidx.compose.runtime:runtime-livedata:1.12.1"
-compose-material = "androidx.compose.material:material:1.12.1"
-compose-material3 = "androidx.compose.material:material3:1.7.8"
+compose-foundation = { module = "androidx.compose.foundation:foundation", version.ref = "androidx-compose" }
+compose-foundationLayout = { module = "androidx.compose.foundation:foundation-layout", version.ref = "androidx-compose" }
+compose-ui = { module = "androidx.compose.ui:ui", version.ref = "androidx-compose" }
+compose-uiTooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "androidx-compose" }
+compose-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "androidx-compose" }
+compose-runtime = { module = "androidx.compose.runtime:runtime", version.ref = "androidx-compose" }
+compose-runtimeAnnotation = { module = "androidx.compose.runtime:runtime-annotation", version.ref = "androidx-compose" }
+compose-livedata = { module = "androidx.compose.runtime:runtime-livedata", version.ref = "androidx-compose" }
+compose-material = { module = "androidx.compose.material:material", version.ref = "androidx-compose" }
 compose-lifecycle = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.11.0"
 compose-bundle = "org.jetbrains.androidx.core:core-bundle:1.0.1"
 compose-viewmodel = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0"
@@ -69,8 +68,6 @@ compose-navigationEvent = "org.jetbrains.androidx.navigationevent:navigationeven
 
 compose-accompanist-systemUiController = "com.google.accompanist:accompanist-systemuicontroller:0.36.0"
 
-compose-materialIcons = "androidx.compose.material:material-icons-core:1.7.8"
-compose-materialIconsExtended = "androidx.compose.material:material-icons-extended:1.7.8"
 compose-uiTest = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-plugin" }
 compose-html-core = { module = "org.jetbrains.compose.html:html-core", version.ref = "compose-plugin" }
 
@@ -108,7 +105,7 @@ testing-androidx-espresso = "androidx.test.espresso:espresso-core:3.7.0"
 testing-androidx-espressoRecyclerView = "androidx.test.espresso:espresso-contrib:3.7.0"
 testing-androidx-espressoIntents = "androidx.test.espresso:espresso-intents:3.7.0"
 testing-androidx-fragment = "androidx.fragment:fragment-testing:1.8.9"
-testing-androidx-compose = "androidx.compose.ui:ui-test-junit4:1.12.1"
+testing-androidx-compose = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "androidx-compose" }
 
 testing-leakcanary-instrumentation = "com.squareup.leakcanary:leakcanary-android-instrumentation:2.14"
 
