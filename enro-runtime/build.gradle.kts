@@ -63,12 +63,11 @@ kotlin {
         desktopMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.coroutines.swing)
-            implementation(compose.ui)
-            implementation(compose.desktop.currentOs)
+            implementation(libs.composeMultiplatform.ui)
         }
         iosMain.dependencies {
-            implementation(compose.ui)
-            implementation(compose.foundation)
+            implementation(libs.composeMultiplatform.ui)
+            implementation(libs.composeMultiplatform.foundation)
         }
         commonMain.dependencies {
             api("dev.enro:enro-annotations:${project.enroVersionName}")
@@ -90,7 +89,7 @@ kotlin {
         val composeUiTest by getting {
             dependencies {
                 implementation(project(":enro-ui"))
-                implementation(compose.material3)
+                implementation(libs.composeMultiplatform.material3)
                 implementation(libs.compose.uiTest)
             }
         }
@@ -108,8 +107,8 @@ kotlin {
             implementation(libs.androidx.recyclerview)
             implementation(libs.androidx.lifecycle.process)
             implementation(libs.kotlin.reflect)
-            implementation(compose.ui)
-            implementation(compose.foundation)
+            implementation(libs.composeMultiplatform.ui)
+            implementation(libs.composeMultiplatform.foundation)
             implementation(libs.compose.activity)
         }
 

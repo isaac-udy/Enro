@@ -24,10 +24,10 @@ kotlin {
     sourceSets {
         wasmJsMain.dependencies {
             implementation(project(":tests:application:common"))
-            implementation(compose.runtime)
-            implementation(compose.ui)
-            implementation(compose.foundation)
-            implementation(compose.components.resources)
+            implementation(libs.composeMultiplatform.runtime)
+            implementation(libs.composeMultiplatform.ui)
+            implementation(libs.composeMultiplatform.foundation)
+            implementation(libs.composeMultiplatform.components.resources)
             npm("@js-joda/core", "5.6.5")
         }
     }

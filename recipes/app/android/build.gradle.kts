@@ -42,9 +42,9 @@ kotlin {
 
 dependencies {
     implementation(project(":recipes:common"))
-    implementation(compose.material)
-    implementation(compose.material3)
-    implementation(compose.uiTooling)
+    implementation(libs.composeMultiplatform.material)
+    implementation(libs.composeMultiplatform.material3)
+    implementation(libs.composeMultiplatform.uiTooling)
     implementation(libs.compose.activity)
     implementation(libs.androidx.core)
     implementation(libs.androidx.appcompat)

@@ -10,7 +10,7 @@ kotlin {
     sourceSets {
         androidMain.dependencies {
             // BottomSheetDestination exposes material's ModalBottomSheetState.
-            implementation(compose.material)
+            implementation(libs.composeMultiplatform.material)
         }
         desktopMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)

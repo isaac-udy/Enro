@@ -75,49 +75,43 @@ internal fun Project.configureComposeMultiplatform(
     kotlinMultiplatformExtension.apply {
         sourceSets {
             commonMain.dependencies {
-                implementation(compose.runtime)
+                implementation(libs.composeMultiplatform.runtime)
                 implementation(libs.compose.viewmodel)
                 implementation(libs.compose.bundle)
             }
             if (!includeUi) return@sourceSets
 
             val desktopMain by getting
-            val desktopTest by getting
 
             androidMain.dependencies {
                 implementation(libs.compose.activity)
             }
             commonMain.dependencies {
-                implementation(compose.foundation)
-                implementation(compose.ui)
+                implementation(libs.composeMultiplatform.foundation)
+                implementation(libs.composeMultiplatform.ui)
             }
             if (!includeSampleLibraries) {
-                // compose.desktop.currentOs is the artifact for the OS of the build machine. A
-                // published library must not depend on currentOs; only the tests depend on currentOs.
                 desktopMain.dependencies {
-                    implementation(compose.desktop.common)
-                }
-                desktopTest.dependencies {
-                    implementation(compose.desktop.currentOs)
+                    implementation(libs.composeMultiplatform.desktop)
                 }
                 return@sourceSets
             }
 
             androidMain.dependencies {
-                implementation(compose.preview)
+                implementation(libs.composeMultiplatform.uiToolingPreview)
                 // The KMP library plugin has no build variants, so ui-tooling is added to
                 // androidMain rather than a debug-only configuration.
-                implementation(compose.uiTooling)
+                implementation(libs.composeMultiplatform.uiTooling)
             }
             commonMain.dependencies {
-                implementation(compose.material3)
-                implementation(compose.material)
-                implementation(compose.materialIconsExtended)
-                implementation(compose.components.resources)
-                implementation(compose.components.uiToolingPreview)
+                implementation(libs.composeMultiplatform.material3)
+                implementation(libs.composeMultiplatform.material)
+                implementation(libs.composeMultiplatform.materialIconsExtended)
+                implementation(libs.composeMultiplatform.components.resources)
+                implementation(libs.composeMultiplatform.components.uiToolingPreview)
             }
             desktopMain.dependencies {
-                implementation(compose.desktop.currentOs)
+                implementation(libs.composeMultiplatform.desktop)
             }
         }
     }

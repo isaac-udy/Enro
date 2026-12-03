@@ -22,10 +22,9 @@ kotlin {
         val desktopMain by getting
         desktopMain.dependencies {
             implementation(project(":recipes:common"))
-            implementation(compose.desktop.currentOs)
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
+            implementation(libs.composeMultiplatform.runtime)
+            implementation(libs.composeMultiplatform.foundation)
+            implementation(libs.composeMultiplatform.material3)
             implementation(libs.kotlin.reflect)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.coroutines.swing)
