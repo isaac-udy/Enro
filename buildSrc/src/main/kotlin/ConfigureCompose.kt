@@ -50,7 +50,6 @@ internal fun Project.configureComposeAndroid() {
     }
 
     dependencies {
-        add("implementation", libs.compose.compiler)
         add("implementation", libs.compose.foundation)
         add("implementation", libs.compose.foundationLayout)
         add("implementation", libs.compose.ui)

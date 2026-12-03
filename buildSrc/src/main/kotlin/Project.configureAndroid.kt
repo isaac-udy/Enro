@@ -1,5 +1,6 @@
 
 import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.dsl.CommonExtension
 import com.android.build.gradle.BaseExtension
 import com.android.build.gradle.LibraryExtension
 import org.gradle.accessors.dm.LibrariesForLibs
@@ -44,10 +45,18 @@ private fun Project.commonAndroidConfig(
     val versionProperties = Properties()
     versionProperties.load(FileInputStream(rootProject.file("version.properties")))
 
+    extensions.configure<CommonExtension> {
+        val libs = project.the<LibrariesForLibs>()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
+    }
+
     extensions.configure<BaseExtension> {
         val libs = project.the<LibrariesForLibs>()
         this@configure.namespace = namespace
-        compileSdkVersion(libs.versions.android.compileSdk.get().toInt())
 
         defaultConfig {
             minSdk = libs.versions.android.minSdk.get().toInt()
@@ -70,14 +79,14 @@ private fun Project.commonAndroidConfig(
         }
 
         compileOptions {
-            sourceCompatibility = JavaVersion.VERSION_11
-            targetCompatibility = JavaVersion.VERSION_11
+            sourceCompatibility = JavaVersion.VERSION_17
+            targetCompatibility = JavaVersion.VERSION_17
         }
     }
 
     tasks.withType<KotlinCompile>() {
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
+            jvmTarget.set(JvmTarget.JVM_17)
 
             // The test application compiles without the AdvancedEnroApi and ExperimentalEnroApi
             // opt-ins, so that a public API change that requires an opt-in fails to compile in

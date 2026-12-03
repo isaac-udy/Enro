@@ -31,7 +31,7 @@ internal fun Project.configureMultiplatformLibrary(
     js: Boolean,
 ) {
     // The KMP plugin must be applied before the Android-KMP library plugin, which adds the
-    // `androidLibrary {}` DSL to the KMP extension. configureKotlinMultiplatform sets
+    // `android {}` DSL to the KMP extension. configureKotlinMultiplatform sets
     // minSdk, compileSdk and namespace through that DSL.
     project.plugins.apply("org.jetbrains.kotlin.multiplatform")
     project.plugins.apply("com.android.kotlin.multiplatform.library")

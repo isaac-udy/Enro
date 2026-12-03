@@ -10,12 +10,17 @@ plugins {
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>() {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_11)
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
+// :enro has no tests, but the Compose plugin's generated jsTest resources count as test sources.
+tasks.withType<org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest>().configureEach {
+    failOnNoDiscoveredTests.set(false)
+}
+
 kotlin {
-    androidLibrary {
+    android {
         lint {
             textReport = true
         }

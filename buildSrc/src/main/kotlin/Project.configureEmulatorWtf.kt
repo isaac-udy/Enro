@@ -49,7 +49,7 @@ fun Project.configureEmulatorWtf(numShards: Int = 2) {
         }
         device {
             model.set(DeviceModel.PIXEL_2)
-            version.set(23)
+            version.set(24)
         }
     }
 

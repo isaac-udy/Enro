@@ -68,7 +68,7 @@ internal fun Project.configureKotlinMultiplatform(
         if (desktop) {
             jvm("desktop") {
                 compilerOptions {
-                    jvmTarget.set(JvmTarget.JVM_11)
+                    jvmTarget.set(JvmTarget.JVM_17)
                     freeCompilerArgs.addAll("-Xexpect-actual-classes")
                     optIn.addAll(*optIns)
                 }
@@ -160,19 +160,19 @@ internal fun Project.configureKotlinMultiplatform(
 
     if (android) {
         // The `com.android.kotlin.multiplatform.library` plugin adds the Android library target.
-        // A build script uses the `kotlin { androidLibrary { ... } }` accessor; a binary
+        // A build script uses the `kotlin { android { ... } }` accessor; a binary
         // convention plugin reads the same target from the extensions of the KMP extension.
         val androidNamespace = project.projectName.packageName
         val compileSdkVersion = libs.versions.android.compileSdk.get().toInt()
+        val compileSdkMinorVersion = libs.versions.android.compileSdkMinor.get().toInt()
         val minSdkVersion = libs.versions.android.minSdk.get().toInt()
-        // The name is "androidLibrary", not the "android" alias, so that the lookup resolves on
-        // AGP 9.0, the latest AGP that IntelliJ supports. Both names refer to the same target
-        // on AGP 9.1+.
         val androidLibrary = (kotlinMultiplatformExtension as ExtensionAware).extensions
-            .getByName("androidLibrary") as KotlinMultiplatformAndroidLibraryTarget
+            .getByName("android") as KotlinMultiplatformAndroidLibraryTarget
         androidLibrary.apply {
             namespace = androidNamespace
-            compileSdk = compileSdkVersion
+            compileSdk {
+                version = release(compileSdkVersion) { minorApiLevel = compileSdkMinorVersion }
+            }
             minSdk = minSdkVersion
 
             // The KMP library plugin disables Android resource processing and the generated R
@@ -185,7 +185,7 @@ internal fun Project.configureKotlinMultiplatform(
             // module enables the Android test components in the module's build script.
 
             compilerOptions {
-                jvmTarget.set(JvmTarget.JVM_11)
+                jvmTarget.set(JvmTarget.JVM_17)
                 freeCompilerArgs.addAll(
                     "-P",
                     "plugin:org.jetbrains.kotlin.parcelize:additionalAnnotation=dev.enro.annotations.Parcelize"
