@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Dependencies
+
+* Updated Kotlin to 2.5.0.
+* Updated Compose Multiplatform to 1.13.0. The Android artifacts require compileSdk 37.1 and
+  minSdk 24.
+* The JVM and Android artifacts target JVM 17.
+* The `enro-runtime` desktop artifact no longer depends on the OS-specific Compose desktop
+  artifact (`compose.desktop.currentOs`) of the machine that published it. The artifact depends
+  on `org.jetbrains.compose.ui:ui`, which contains the native binaries for every desktop OS.
+
 ### Fixes
 
 * Web: a browser back on a destination with an `onCloseRequested` callback that closes the
