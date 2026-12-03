@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-
 plugins {
     kotlin("multiplatform")
     id("org.jetbrains.compose")
@@ -7,7 +5,6 @@ plugins {
 }
 
 kotlin {
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         outputModuleName.set("enroTestApplication")
         browser {
@@ -31,7 +28,7 @@ kotlin {
             implementation(compose.ui)
             implementation(compose.foundation)
             implementation(compose.components.resources)
-            implementation(npm("@js-joda/core", "5.6.5"))
+            npm("@js-joda/core", "5.6.5")
         }
     }
 }

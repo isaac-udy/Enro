@@ -66,7 +66,7 @@ kotlin {
             implementation(libs.material)
         }
         wasmJsMain.dependencies {
-            implementation(npm("@js-joda/core", "5.6.5"))
+            npm("@js-joda/core", "5.6.5")
         }
     }
 }
