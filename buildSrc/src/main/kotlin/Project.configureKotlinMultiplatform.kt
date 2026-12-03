@@ -86,10 +86,8 @@ internal fun Project.configureKotlinMultiplatform(
                     commonWebpackConfig {
                         outputFileName = webpackOutputFileName
                         devServer = (devServer ?: KotlinWebpackConfig.DevServer()).apply {
-                            static = (static ?: mutableListOf()).apply {
-                                // The dev server serves the sources for debugging in the browser.
-                                add(projectDirPath)
-                            }
+                            // The dev server serves the sources for debugging in the browser.
+                            static(projectDirPath)
                         }
                     }
                     compilerOptions {
@@ -151,8 +149,7 @@ internal fun Project.configureKotlinMultiplatform(
             }
 
             if (desktop) {
-                val desktopMain by getting
-                desktopMain.dependencies {
+                getByName("desktopMain").dependencies {
                 }
             }
         }

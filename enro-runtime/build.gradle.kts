@@ -86,14 +86,14 @@ kotlin {
             implementation(project(":enro-test"))
             implementation(libs.kotlinx.coroutines.test)
         }
-        val composeUiTest by getting {
+        getByName("composeUiTest") {
             dependencies {
                 implementation(project(":enro-ui"))
                 implementation(libs.composeMultiplatform.material3)
                 implementation(libs.compose.uiTest)
             }
         }
-        val androidHostTest by getting {
+        getByName("androidHostTest") {
             dependencies {
                 implementation(libs.testing.robolectric)
             }

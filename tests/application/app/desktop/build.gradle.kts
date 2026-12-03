@@ -19,8 +19,7 @@ kotlin {
         }
     }
     sourceSets {
-        val desktopMain by getting
-        desktopMain.dependencies {
+        getByName("desktopMain").dependencies {
             implementation(project(":tests:application:common"))
             implementation(libs.composeMultiplatform.runtime)
             implementation(libs.composeMultiplatform.foundation)

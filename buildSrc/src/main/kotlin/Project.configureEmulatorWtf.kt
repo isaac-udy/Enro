@@ -13,7 +13,7 @@ fun Project.configureEmulatorWtf(numShards: Int = 2) {
     }
 
     val apiToken: String? = when {
-        project.hasProperty("ewApiToken") -> project.properties["ewApiToken"].toString()
+        project.hasProperty("ewApiToken") -> project.property("ewApiToken").toString()
         localProperties.containsKey("ewApiToken") -> localProperties["ewApiToken"].toString()
         else -> java.lang.System.getenv()["EW_API_TOKEN"]
     }

@@ -1,23 +1,14 @@
-import com.android.build.gradle.BaseExtension
 import org.gradle.accessors.dm.LibrariesForLibs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.kotlin.dsl.configure
-import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.getByType
-import org.gradle.kotlin.dsl.getValue
-import org.gradle.kotlin.dsl.getting
 import org.gradle.kotlin.dsl.invoke
 import org.gradle.kotlin.dsl.the
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 class ConfigureCompose : Plugin<Project> {
     override fun apply(project: Project) {
-        val isMultiplatform = project.plugins.hasPlugin("org.jetbrains.kotlin.multiplatform")
-        when {
-            isMultiplatform -> project.configureComposeMultiplatform(includeUi = true)
-            else -> project.configureComposeAndroid()
-        }
+        project.configureComposeMultiplatform(includeUi = true)
     }
 }
 
@@ -41,27 +32,6 @@ class ConfigureComposeUi : Plugin<Project> {
     }
 }
 
-internal fun Project.configureComposeAndroid() {
-    plugins.apply("org.jetbrains.compose")
-    plugins.apply("org.jetbrains.kotlin.plugin.compose")
-    val libs = the<LibrariesForLibs>()
-    extensions.configure<BaseExtension> {
-        buildFeatures.compose = true
-    }
-
-    dependencies {
-        add("implementation", libs.compose.foundation)
-        add("implementation", libs.compose.foundationLayout)
-        add("implementation", libs.compose.ui)
-        add("implementation", libs.compose.uiTooling)
-        add("implementation", libs.compose.runtime)
-        add("implementation", libs.compose.viewmodel)
-        add("implementation", libs.compose.livedata)
-        add("implementation", libs.compose.activity)
-        add("implementation", libs.compose.material)
-    }
-}
-
 internal fun Project.configureComposeMultiplatform(
     includeUi: Boolean,
     includeSampleLibraries: Boolean = includeUi,
@@ -81,7 +51,7 @@ internal fun Project.configureComposeMultiplatform(
             }
             if (!includeUi) return@sourceSets
 
-            val desktopMain by getting
+            val desktopMain = getByName("desktopMain")
 
             androidMain.dependencies {
                 implementation(libs.compose.activity)
