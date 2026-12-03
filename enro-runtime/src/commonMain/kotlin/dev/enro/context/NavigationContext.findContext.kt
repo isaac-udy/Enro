@@ -8,10 +8,10 @@ private fun AnyNavigationContext.findContext(
     predicate: (AnyNavigationContext) -> Boolean,
 ): AnyNavigationContext? {
     if (predicate(this)) return this
-    children.onEach { child ->
+    children.forEach { child ->
         child as AnyNavigationContext
 
-        if (activeOnly && !child.isActive) return@onEach
+        if (activeOnly && !child.isActive) return@forEach
         child.findContext(
             activeOnly = activeOnly,
             predicate = predicate

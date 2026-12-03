@@ -68,7 +68,7 @@ internal fun rememberDecoratedDestinations(
     val decorated = remember(backstack) {
         val active = backstack.map { it.id }
         decoratedDestinations.filter { it.key !in active }
-            .onEach { decoratedDestinations.remove(it.key) }
+            .forEach { decoratedDestinations.remove(it.key) }
 
         backstack
             .map { instance ->

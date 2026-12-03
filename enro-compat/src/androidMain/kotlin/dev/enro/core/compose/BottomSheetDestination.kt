@@ -45,7 +45,7 @@ public fun ModalBottomSheetState.bindToNavigationHandle(): ModalBottomSheetState
             !isInitialised -> {
                 // Content that does not render immediately, such as a full screen dialog, can
                 // cancel the show animation. The loop calls show() until isVisible is true.
-                while(!isVisible && this@LaunchedEffect.isActive) { runCatching { show() } }
+                while(!isVisible && this@LaunchedEffect.isActive) { val _ = runCatching { show() } }
                 isInitialised = true
             }
             isActive -> if(!isVisible) {

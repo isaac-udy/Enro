@@ -33,7 +33,7 @@ internal fun movableContentDecorator(): NavigationDestinationDecorator<Navigatio
     return navigationDestinationDecorator { destination ->
         val key = destination.instance.id
 
-        movableContentContentHolderMap.getOrPut(key) {
+        val _ = movableContentContentHolderMap.getOrPut(key) {
             key(key) {
                 remember {
                     mutableStateOf(
@@ -50,7 +50,7 @@ internal fun movableContentDecorator(): NavigationDestinationDecorator<Navigatio
 
         // Each holder below is remembered where the holder is used, so that a destination that
         // is removed from the backstack keeps rendering and updating while animating out.
-        movableContentHolderMap.getOrPut(key) {
+        val _ = movableContentHolderMap.getOrPut(key) {
             key(key) {
                 remember {
                     movableContentOf {

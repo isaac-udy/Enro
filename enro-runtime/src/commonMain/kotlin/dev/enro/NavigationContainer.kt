@@ -179,16 +179,16 @@ public class NavigationContainer @AdvancedEnroApi constructor(
 
             afterExecution = {
                 interceptedOperations.filterIsInstance<NavigationOperation.Close<NavigationKey>>()
-                    .onEach { it.registerResult() }
+                    .forEach { it.registerResult() }
 
                 interceptedOperations.filterIsInstance<NavigationOperation.Complete<NavigationKey>>()
-                    .onEach { it.registerResult() }
+                    .forEach { it.registerResult() }
 
                 interceptedOperations.filterIsInstance<NavigationOperation.SideEffect>()
-                    .onEach { it.performSideEffect() }
+                    .forEach { it.performSideEffect() }
 
                 emptyInterceptorResults.filterIsInstance<EmptyInterceptor.Result.DenyEmpty>()
-                    .onEach { it.performSideEffect() }
+                    .forEach { it.performSideEffect() }
             }
 
         } finally {
