@@ -112,12 +112,6 @@ public final class dev/enro/ui/animation/NavigationAnimatedVisibilityKt {
 	public static final fun NavigationAnimatedVisibility (Landroidx/compose/ui/Modifier;Landroidx/compose/animation/EnterTransition;Landroidx/compose/animation/ExitTransition;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
-public final class dev/enro/ui/decorators/ComposableSingletons$SharedElementDecoratorKt {
-	public static final field INSTANCE Ldev/enro/ui/decorators/ComposableSingletons$SharedElementDecoratorKt;
-	public fun <init> ()V
-	public final fun getLambda$981877735$dev_enro_enro_ui ()Lkotlin/jvm/functions/Function3;
-}
-
 public final class dev/enro/ui/decorators/SharedElementDecoratorKt {
 	public static final fun rememberSharedElementDecorator (Landroidx/compose/runtime/Composer;I)Ldev/enro/ui/decorators/NavigationDestinationDecorator;
 }
