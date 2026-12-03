@@ -180,12 +180,6 @@ public final class dev/enro/test/extensions/SendResultForTestKt {
 	public static final fun sendResultForTest (Ldev/enro/NavigationKey$Instance;Ljava/lang/Object;)V
 }
 
-public final class dev/enro/test/fixtures/ComposableSingletons$NavigationDestinationFixturesKt {
-	public static final field INSTANCE Ldev/enro/test/fixtures/ComposableSingletons$NavigationDestinationFixturesKt;
-	public fun <init> ()V
-	public final fun getLambda$886738347$dev_enro_enro_test ()Lkotlin/jvm/functions/Function3;
-}
-
 public final class dev/enro/test/fixtures/NavigationContainerFixtures {
 	public static final field $stable I
 	public static final field INSTANCE Ldev/enro/test/fixtures/NavigationContainerFixtures;

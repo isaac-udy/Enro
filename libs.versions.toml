@@ -9,13 +9,15 @@ android-compileSdk = "37"
 android-compileSdkMinor = "1"
 android-minSdk = "24"
 android-targetSdk = "37"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 compose-plugin = "1.13.0"
 compose = "1.13.0"
+# The Compose Multiplatform 1.13.0 Gradle plugin pairs Material 3 1.9.0 with Compose 1.13.0.
+compose-material3 = "1.9.0"
 androidx-compose = "1.13.0"
 kotlinx-serialization = "1.13.0"
 maven-publish = "0.37.0"
-ksp = "2.3.14"
+ksp = "2.3.15"
 kotlinx-coroutines = "1.11.0"
 kotlinx-browser = "0.5.0"
 kotlin-js = "2026.5.0" # https://central.sonatype.com/artifact/org.jetbrains.kotlin-wrappers/kotlin-js
@@ -70,6 +72,18 @@ compose-navigationEvent = "org.jetbrains.androidx.navigationevent:navigationeven
 compose-accompanist-systemUiController = "com.google.accompanist:accompanist-systemuicontroller:0.36.0"
 
 compose-uiTest = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-plugin" }
+composeMultiplatform-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose" }
+composeMultiplatform-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
+composeMultiplatform-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
+composeMultiplatform-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose" }
+composeMultiplatform-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose" }
+composeMultiplatform-desktop = { module = "org.jetbrains.compose.desktop:desktop", version.ref = "compose" }
+composeMultiplatform-material = { module = "org.jetbrains.compose.material:material", version.ref = "compose" }
+composeMultiplatform-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-material3" }
+# The last release: Compose Multiplatform stopped publishing the Material icons after 1.7.3.
+composeMultiplatform-materialIconsExtended = { module = "org.jetbrains.compose.material:material-icons-extended", version = "1.7.3" }
+composeMultiplatform-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
+composeMultiplatform-components-uiToolingPreview = { module = "org.jetbrains.compose.components:components-ui-tooling-preview", version.ref = "compose" }
 compose-html-core = { module = "org.jetbrains.compose.html:html-core", version.ref = "compose-plugin" }
 
 kotlin-stdLib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }

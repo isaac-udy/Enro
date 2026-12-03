@@ -1264,24 +1264,6 @@ public class dev/enro/ui/SceneStrategyScope {
 	public final fun getOnBack ()Lkotlin/jvm/functions/Function0;
 }
 
-public final class dev/enro/ui/decorators/ComposableSingletons$DestinationWrapperDecoratorKt {
-	public static final field INSTANCE Ldev/enro/ui/decorators/ComposableSingletons$DestinationWrapperDecoratorKt;
-	public fun <init> ()V
-	public final fun getLambda$702728769$dev_enro_enro_runtime ()Lkotlin/jvm/functions/Function3;
-}
-
-public final class dev/enro/ui/decorators/ComposableSingletons$MovableContentDecoratorKt {
-	public static final field INSTANCE Ldev/enro/ui/decorators/ComposableSingletons$MovableContentDecoratorKt;
-	public fun <init> ()V
-	public final fun getLambda$1397162132$dev_enro_enro_runtime ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class dev/enro/ui/decorators/ComposableSingletons$NavigationContextDecoratorKt {
-	public static final field INSTANCE Ldev/enro/ui/decorators/ComposableSingletons$NavigationContextDecoratorKt;
-	public fun <init> ()V
-	public final fun getLambda$-1257035289$dev_enro_enro_runtime ()Lkotlin/jvm/functions/Function3;
-}
-
 public final class dev/enro/ui/decorators/DestinationWrapperDecoratorKt {
 	public static final fun getLocalNavigationDestinationWrapper ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
@@ -1325,24 +1307,6 @@ public final class dev/enro/ui/decorators/NavigationSavedStateHolder {
 
 public final class dev/enro/ui/decorators/NavigationViewModelStoreDecoratorKt {
 	public static final fun rememberViewModelStoreDecorator (Landroidx/lifecycle/ViewModelStoreOwner;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Ldev/enro/ui/decorators/NavigationDestinationDecorator;
-}
-
-public final class dev/enro/ui/destinations/ComposableSingletons$EmptyDestinationKt {
-	public static final field INSTANCE Ldev/enro/ui/destinations/ComposableSingletons$EmptyDestinationKt;
-	public fun <init> ()V
-	public final fun getLambda$456597923$dev_enro_enro_runtime ()Lkotlin/jvm/functions/Function3;
-}
-
-public final class dev/enro/ui/destinations/ComposableSingletons$RootWindowDestinationKt {
-	public static final field INSTANCE Ldev/enro/ui/destinations/ComposableSingletons$RootWindowDestinationKt;
-	public fun <init> ()V
-	public final fun getLambda$1331823323$dev_enro_enro_runtime ()Lkotlin/jvm/functions/Function3;
-}
-
-public final class dev/enro/ui/destinations/ComposableSingletons$SyntheticDestinationKt {
-	public static final field INSTANCE Ldev/enro/ui/destinations/ComposableSingletons$SyntheticDestinationKt;
-	public fun <init> ()V
-	public final fun getLambda$-1103724113$dev_enro_enro_runtime ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class dev/enro/ui/destinations/EmptyDestinationKt {
@@ -1469,12 +1433,6 @@ public final class dev/enro/ui/destinations/SyntheticSideEffectScope {
 	public final fun getContext ()Ldev/enro/context/NavigationContext;
 	public final fun getInstance ()Ldev/enro/NavigationKey$Instance;
 	public final fun getKey ()Ldev/enro/NavigationKey;
-}
-
-public final class dev/enro/ui/scenes/ComposableSingletons$EmptyNavigationSceneKt {
-	public static final field INSTANCE Ldev/enro/ui/scenes/ComposableSingletons$EmptyNavigationSceneKt;
-	public fun <init> ()V
-	public final fun getLambda$1330430439$dev_enro_enro_runtime ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class dev/enro/ui/scenes/DirectOverlayScene : dev/enro/ui/NavigationScene$Overlay {

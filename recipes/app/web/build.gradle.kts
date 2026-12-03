@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-
 plugins {
     kotlin("multiplatform")
     id("org.jetbrains.compose")
@@ -7,7 +5,6 @@ plugins {
 }
 
 kotlin {
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         outputModuleName.set("recipes")
         browser {
@@ -27,10 +24,10 @@ kotlin {
     sourceSets {
         wasmJsMain.dependencies {
             implementation(project(":recipes:common"))
-            implementation(compose.runtime)
-            implementation(compose.ui)
-            implementation(compose.foundation)
-            implementation(compose.components.resources)
+            implementation(libs.composeMultiplatform.runtime)
+            implementation(libs.composeMultiplatform.ui)
+            implementation(libs.composeMultiplatform.foundation)
+            implementation(libs.composeMultiplatform.components.resources)
         }
     }
 }

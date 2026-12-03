@@ -25,7 +25,7 @@ kotlin {
     sourceSets {
         jsMain.dependencies {
             implementation(project(":enro-html"))
-            implementation(compose.runtime)
+            implementation(libs.composeMultiplatform.runtime)
             implementation(libs.compose.viewmodel)
             implementation(libs.kotlinx.serialization)
         }

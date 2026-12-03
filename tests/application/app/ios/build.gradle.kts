@@ -27,7 +27,7 @@ kotlin {
     sourceSets {
         iosMain.dependencies {
             implementation(project(":tests:application:common"))
-            implementation(compose.runtime)
+            implementation(libs.composeMultiplatform.runtime)
         }
     }
 }

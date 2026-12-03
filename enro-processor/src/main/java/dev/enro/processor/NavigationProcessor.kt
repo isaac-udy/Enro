@@ -52,7 +52,7 @@ class NavigationProcessor(
             .getSymbolsWithAnnotation(ClassNames.Kotlin.generatedNavigationBinding.canonicalName)
             .toList()
             .filterIsInstance<KSClassDeclaration>()
-            .onEach { declaration ->
+            .forEach { declaration ->
                 GeneratedBindingReference.fromDeclaration(declaration).let { binding ->
                     generatedBindings[binding.qualifiedName] = binding
                 }
@@ -62,7 +62,7 @@ class NavigationProcessor(
             .getSymbolsWithAnnotation(ClassNames.Kotlin.navigationComponent.canonicalName)
             .toList()
             .filterIsInstance<KSDeclaration>()
-            .onEach {
+            .forEach {
                 val name = it.qualifiedName?.asString()
                 if (name == null) {
                     val error = "Failed to process class ${it.simpleName} annotated with NavigationComponent because it does not have a qualified name."
@@ -82,7 +82,7 @@ class NavigationProcessor(
                     .filterIsInstance<KSDeclaration>()
             )
             .filter { !processedDestinations.contains(it.qualifiedName?.asString()) }
-            .onEach { destinationDeclaration ->
+            .forEach { destinationDeclaration ->
                 processedDestinations.add(destinationDeclaration.qualifiedName?.asString().orEmpty())
                 NavigationBindingGenerator.generate(
                     environment = environment,
