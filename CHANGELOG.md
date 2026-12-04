@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 3.1.0 (2026-12-04)
+
 ### Dependencies
 
 * Updated Kotlin to 2.5.0.
